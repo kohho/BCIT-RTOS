@@ -1,0 +1,31 @@
+pwm.cc:   GlobalMask Mask;		// protect list from octick interrupt
+task.cc:   TaskList :: Node node ( &readyList);			// start new task running (put caller on ready list)
+task.cc:   forever.enqueue ();					// on a meaningless list
+task.cc:void TaskList :: enqueue ( unsigned msec )		// put caller on a task list
+task.cc:   Node node (this, msec);				// creating this node puts caller on whatever list 'this' represents
+task.cc:   Task :: dispatch (readyList.first-> task);		// the 1st node on this list becomes the running task.
+task.cc:							// move 1st node to ready list
+task.cc:   Running task goes to ready list, previous 1st ready
+task.cc:      // myNode->next == 0 indicating end of list
+task.cc:      // myNode is the last node on the list (at this time).  We are going to insert
+task.cc:      // Now WE are the last node on the list so 'next' points to 0
+task.cc:   node->list = this;
+task.cc:      //  Check to see if myNode is 1st on task list
+task.cc:      // Our node must not have been 1st on task list
+task.cc:      // as per our invariants - node-next and node-list must point to zero when we remove
+task.cc:      // them from the list
+task.cc:       node->list = 0;
+task.cc:*	Description:  	Insert a node on an ordered list, ordered by time
+task.cc:      myNode->list = this;				// ... set the 'list' field to something
+task.cc:      if( !first )					// CASE: Empty list
+task.cc:      {							//CASE: Last on list
+task.cc:	   ; 						// cycle to end of list
+task.cc:	if (myNode->time <= node->time)			// yes we are last on list, set the
+task.cc:        else						// CASE: Somewhere in the middle of the list
+task.cc:		prevNode = myNode;  			// cycle to our place in list
+task.cc:        node->list = this;				// 'this' is a tasklist
+timertask.cc:   theTimerTask -> clientlist.enqueue ( theTimerTask -> now + msec);
+timertask.cc:      ticklist.enqueue ();		// block on the ticklist
+timertask.cc:	while (clientlist.past ( now )) // is 'now' >= the 1st task on clientlist?
+timertask.cc:	   clientlist.dequeue ();	// yes, dequeue that 1st task
+timertask.cc:    ticklist.dequeue();
